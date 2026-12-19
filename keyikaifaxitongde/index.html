@@ -1,0 +1,887 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>可以开发系统的ai平台_企业智能系统定制_低代码AI开发平台</title>
+<meta name="description" content="可以开发系统的ai平台，提供企业级AI系统定制、低代码应用搭建与智能工作流编排，覆盖需求梳理、模型接入、数据集成与上线运维全流程。">
+<meta name="keywords" content="可以开发系统的ai平台,企业智能系统定制,低代码AI开发平台,AI应用开发,智能工作流">
+<meta name="author" content="可以开发系统的ai平台">
+<meta property="og:title" content="可以开发系统的ai平台_企业智能系统定制">
+<meta property="og:description" content="以AI驱动企业系统构建，从需求到上线的一体化开发平台。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.ai-platform-system.com/">
+<style>
+:root{
+  --brand:#1d6bff;
+  --brand-2:#0f4fd1;
+  --accent:#00c2a8;
+  --ink:#141a26;
+  --ink-2:#3a4457;
+  --muted:#6b7688;
+  --line:#e3e8f0;
+  --bg:#f6f8fc;
+  --card:#ffffff;
+  --shadow:0 10px 30px rgba(20,26,38,.08);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,1.05vw,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em}
+p{margin:0 0 1em}
+.container{width:min(1180px,92vw);margin:0 auto}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* Header */
+header.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.05rem;letter-spacing:.5px}
+.logo .mark{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.9rem;font-weight:800;
+}
+.logo span.name{color:var(--brand-2)}
+nav.main-nav ul{display:flex;gap:.2rem;list-style:none;margin:0;padding:0}
+nav.main-nav a{
+  display:block;padding:.5rem .85rem;border-radius:10px;
+  color:var(--ink-2);font-weight:600;font-size:.95rem;transition:.25s;
+}
+nav.main-nav a:hover,nav.main-nav a.active{background:#eaf1ff;color:var(--brand-2)}
+.nav-toggle{
+  display:none;background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:.5rem .7rem;cursor:pointer;color:var(--ink);
+}
+.nav-toggle span{display:block;width:20px;height:2px;background:var(--ink);margin:4px 0;border-radius:2px;transition:.25s}
+.nav-toggle.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav-toggle.open span:nth-child(2){opacity:0}
+.nav-toggle.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(140deg,#0b2c6b 0%,#134ab5 45%,#0e8f96 100%);
+  color:#fff;padding:clamp(3rem,7vw,6rem) 0;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% auto;width:520px;height:520px;
+  background:radial-gradient(circle,rgba(0,194,168,.45),transparent 65%);
+  border-radius:50%;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center;position:relative;z-index:2}
+.hero h1{font-size:clamp(1.8rem,3.6vw,2.9rem);margin-bottom:.6em;letter-spacing:.5px}
+.hero h1 em{font-style:normal;color:#8ef2dd}
+.hero p.lead{font-size:clamp(1rem,1.25vw,1.15rem);color:#dce8ff;max-width:38em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.5rem;border-radius:12px;
+  font-weight:700;font-size:.98rem;border:1px solid transparent;cursor:pointer;transition:.25s;
+}
+.btn-primary{background:#fff;color:var(--brand-2)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(0,0,0,.22)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.45)}
+.btn-ghost:hover{background:rgba(255,255,255,.24)}
+.hero-panel{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);
+  border-radius:var(--radius);padding:1.4rem;backdrop-filter:blur(6px);
+}
+.hero-panel h2{font-size:1rem;color:#a9c9ff;margin-bottom:.8rem;font-weight:700}
+.flow-item{
+  display:flex;gap:.75rem;align-items:flex-start;padding:.55rem .6rem;border-radius:10px;
+  background:rgba(255,255,255,.07);margin-bottom:.55rem;
+}
+.flow-item b{display:block;font-size:.95rem}
+.flow-item small{color:#cfe0ff;font-size:.82rem}
+.flow-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);margin-top:.45rem;flex:0 0 auto;box-shadow:0 0 0 4px rgba(0,194,168,.25)}
+
+/* Stats strip */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:1.4rem;margin-top:-2.2rem;position:relative;z-index:5;
+}
+.stat{text-align:center;padding:.4rem}
+.stat b{display:block;font-size:clamp(1.4rem,2.4vw,2rem);color:var(--brand-2)}
+.stat span{font-size:.86rem;color:var(--muted)}
+
+/* Sections */
+section{padding:clamp(2.6rem,5vw,4.4rem) 0}
+.section-head{max-width:760px;margin-bottom:2rem}
+.section-head .kicker{
+  display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:1.4px;
+  color:var(--accent);text-transform:uppercase;margin-bottom:.5rem;
+}
+.section-head h2{font-size:clamp(1.4rem,2.6vw,2rem);color:var(--ink)}
+.section-head p{color:var(--muted);margin-top:.4rem}
+
+/* Cards */
+.grid{display:grid;gap:1.2rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;transition:.28s;position:relative;overflow:hidden;
+}
+.card::before{
+  content:"";position:absolute;left:0;top:0;height:3px;width:0;
+  background:linear-gradient(90deg,var(--brand),var(--accent));transition:.35s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#cddcff}
+.card:hover::before{width:100%}
+.card .icon{
+  width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+  background:#eaf1ff;font-size:1.35rem;margin-bottom:.9rem;transition:.3s;
+}
+.card:hover .icon{background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;transform:rotate(-6deg)}
+.card h3{font-size:1.1rem;margin-bottom:.45rem}
+.card p{color:var(--ink-2);font-size:.94rem;margin:0}
+.card .tags{margin-top:.9rem;display:flex;flex-wrap:wrap;gap:.4rem}
+.tag{
+  font-size:.74rem;padding:.18rem .6rem;border-radius:999px;
+  background:#f0f4fb;color:var(--brand-2);border:1px solid #dbe6fb;font-weight:600;
+}
+
+/* Filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.6rem}
+.search-box{
+  flex:1 1 260px;display:flex;align-items:center;gap:.5rem;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.55rem .9rem;
+}
+.search-box input{border:0;outline:0;font:inherit;width:100%;background:transparent;color:var(--ink)}
+.filter-btn{
+  background:var(--card);border:1px solid var(--line);border-radius:999px;
+  padding:.45rem 1rem;font-size:.88rem;cursor:pointer;color:var(--ink-2);font-weight:600;transition:.2s;
+}
+.filter-btn:hover{border-color:var(--brand);color:var(--brand-2)}
+.filter-btn.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.empty-note{display:none;color:var(--muted);font-size:.92rem;padding:.6rem 0}
+.empty-note.show{display:block}
+
+/* Process */
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:step}
+.step{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;
+  position:relative;transition:.25s;
+}
+.step:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.step::before{
+  counter-increment:step;content:"0" counter(step);
+  position:absolute;top:1rem;right:1.1rem;font-size:1.7rem;font-weight:800;color:#eef3fc;
+}
+.step h3{font-size:1.02rem;margin-bottom:.35rem}
+.step p{font-size:.9rem;color:var(--ink-2);margin:0}
+
+/* Split feature */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow);width:100%}
+.split .picture{position:relative}
+.check-list{list-style:none;padding:0;margin:1rem 0 0}
+.check-list li{position:relative;padding-left:1.8rem;margin-bottom:.6rem;color:var(--ink-2);font-size:.95rem}
+.check-list li::before{
+  content:"✓";position:absolute;left:0;top:0;
+  width:1.25rem;height:1.25rem;border-radius:50%;background:#e6fbf6;color:var(--accent);
+  display:grid;place-items:center;font-size:.78rem;font-weight:800;
+}
+
+/* Testimonials */
+.quote-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;transition:.25s}
+.quote-card:hover{box-shadow:var(--shadow)}
+.quote-card p{font-size:.95rem;color:var(--ink-2)}
+.who{display:flex;align-items:center;gap:.7rem;margin-top:1rem}
+.who .avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent));display:grid;place-items:center;color:#fff;font-weight:700;font-size:.85rem}
+.who b{display:block;font-size:.92rem}
+.who small{color:var(--muted);font-size:.8rem}
+
+/* Blog / news */
+.article-card{display:flex;flex-direction:column;gap:.6rem;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;transition:.25s}
+.article-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#cddcff}
+.article-meta{font-size:.8rem;color:var(--muted);display:flex;gap:.7rem;flex-wrap:wrap}
+.article-card h3{font-size:1.05rem;margin:0}
+.article-card p{font-size:.92rem;color:var(--ink-2);margin:0}
+.card-actions{display:flex;align-items:center;gap:.6rem;margin-top:auto;padding-top:.8rem;border-top:1px dashed var(--line)}
+.act{
+  display:inline-flex;align-items:center;gap:.3rem;font-size:.84rem;
+  background:transparent;border:1px solid var(--line);border-radius:999px;
+  padding:.28rem .75rem;cursor:pointer;color:var(--ink-2);font-weight:600;transition:.2s;
+}
+.act:hover{border-color:var(--brand);color:var(--brand-2)}
+.act.liked{background:#ffeef0;border-color:#ffc2cb;color:#d92d50}
+.act.saved{background:#e6fbf6;border-color:#9fe6d9;color:#0a8f7c}
+
+/* FAQ */
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:.75rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:0;cursor:pointer;
+  padding:1.05rem 1.2rem;font:inherit;font-weight:700;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q:hover{background:#f7f9fe}
+.faq-q .chev{transition:.3s;color:var(--brand);font-size:1.1rem}
+.faq-item.open .chev{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0 1.2rem;color:var(--ink-2);font-size:.94rem}
+.faq-item.open .faq-a{max-height:420px;padding-bottom:1.1rem}
+
+/* CTA */
+.cta{
+  background:linear-gradient(135deg,#0b2c6b,#134ab5 60%,#0e8f96);
+  color:#fff;border-radius:22px;padding:clamp(2rem,4vw,3.2rem);
+  display:grid;grid-template-columns:1.3fr .7fr;gap:2rem;align-items:center;
+}
+.cta h2{color:#fff;font-size:clamp(1.4rem,2.5vw,2rem)}
+.cta p{color:#d6e4ff;margin-bottom:1.2rem}
+.cta .btn-primary:hover{box-shadow:0 14px 28px rgba(0,0,0,.25)}
+
+/* Footer */
+footer.site-footer{background:#0d1424;color:#b9c4d8;padding:3rem 0 1.6rem;margin-top:3rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem}
+footer h4{color:#fff;font-size:.98rem;margin-bottom:.8rem}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin-bottom:.45rem;font-size:.9rem}
+footer a:hover{color:#8ef2dd}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.1rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;font-size:.84rem;color:#8b9ab3}
+
+/* Toast & Modal & Top */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:12px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:.3s;z-index:99;box-shadow:0 10px 26px rgba(0,0,0,.28);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(11,18,32,.55);display:none;
+  place-items:center;z-index:100;padding:1rem;
+}
+.modal-mask.show{display:grid}
+.modal{
+  background:var(--card);border-radius:var(--radius);width:min(520px,100%);
+  padding:1.8rem;box-shadow:0 24px 60px rgba(0,0,0,.3);animation:pop .25s ease;
+}
+@keyframes pop{from{transform:scale(.96);opacity:.6}to{transform:scale(1);opacity:1}}
+.modal h3{font-size:1.15rem;margin-bottom:.6rem}
+.modal p{font-size:.93rem;color:var(--ink-2)}
+.modal-close{
+  float:right;border:0;background:#f0f4fb;width:32px;height:32px;border-radius:50%;
+  cursor:pointer;font-size:1rem;color:var(--ink-2);
+}
+.modal-close:hover{background:#e3e8f0}
+.modal input,.modal textarea{
+  width:100%;font:inherit;padding:.65rem .8rem;border:1px solid var(--line);
+  border-radius:10px;margin-bottom:.8rem;resize:vertical;outline:0;
+}
+.modal input:focus,.modal textarea:focus{border-color:var(--brand)}
+#toTop{
+  position:fixed;right:20px;bottom:24px;width:46px;height:46px;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 10px 24px rgba(29,107,255,.4);opacity:0;pointer-events:none;transition:.3s;z-index:60;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:var(--brand-2);transform:translateY(-3px)}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .process{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  nav.main-nav{
+    position:absolute;top:100%;left:0;right:0;background:var(--card);
+    border-bottom:1px solid var(--line);display:none;padding:.6rem 4vw 1rem;
+    box-shadow:var(--shadow);
+  }
+  nav.main-nav.open{display:block}
+  nav.main-nav ul{flex-direction:column}
+  nav.main-nav a{padding:.7rem .9rem}
+  .grid-3,.grid-2,.split,.cta{grid-template-columns:1fr}
+  .process{grid-template-columns:1fr}
+  .cta{text-align:left}
+  .stats{margin-top:1.2rem}
+  section{padding:2.2rem 0}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="可以开发系统的ai平台 首页">
+      <span class="mark" aria-hidden="true">AI</span>
+      <span class="name">可以开发系统的ai平台</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开导航菜单" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#capability">平台能力</a></li>
+        <li><a href="#solutions">系统方案</a></li>
+        <li><a href="#process">开发流程</a></li>
+        <li><a href="#cases">客户实践</a></li>
+        <li><a href="#insights">行业洞察</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div>
+        <h1 id="hero-title">可以开发系统的ai平台，让企业需求直接长成<em>可运行系统</em></h1>
+        <p class="lead">从业务调研到系统上线，一体化AI开发平台把流程梳理、数据建模、模型接入与界面生成串成一条链路。制造、零售、政务、医疗团队用同一套工具完成企业智能系统定制，交付周期以周计，而不是以季度计。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#capability">查看平台能力</a>
+          <button class="btn btn-ghost" id="openBrief" type="button">提交项目需求</button>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-label="平台核心链路">
+        <h2>一条完整交付链路</h2>
+        <div class="flow-item"><span class="flow-dot"></span><div><b>需求语义解析</b><small>自然语言描述业务目标，自动生成模块清单</small></div></div>
+        <div class="flow-item"><span class="flow-dot"></span><div><b>数据与模型编排</b><small>接入ERP、CRM与私有数据源，绑定推理模型</small></div></div>
+        <div class="flow-item"><span class="flow-dot"></span><div><b>界面与流程生成</b><small>表单、看板、审批流同步产出，支持二次微调</small></div></div>
+        <div class="flow-item" style="margin-bottom:0"><span class="flow-dot"></span><div><b>灰度发布与观测</b><small>版本对比、权限审计、异常回落一键切换</small></div></div>
+      </aside>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="stats" aria-label="平台数据概览">
+      <div class="stat"><b>1,200+</b><span>已交付企业系统</span></div>
+      <div class="stat"><b>28天</b><span>平均上线周期</span></div>
+      <div class="stat"><b>96%</b><span>需求一次通过率</span></div>
+      <div class="stat"><b>7×24</b><span>运行监控与支持</span></div>
+    </div>
+  </div>
+
+  <section id="capability" aria-labelledby="cap-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Platform Capability</span>
+        <h2 id="cap-title">可以开发系统的ai平台，把六类核心能力打包进同一工作台</h2>
+        <p>平台围绕“能建、能连、能跑、能管”四个目标设计。下面六项能力支撑低代码AI开发平台从原型验证到生产部署的完整闭环，团队无需在多种工具之间来回切换。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="icon" aria-hidden="true">🧩</span>
+          <h3>自然语言建系统</h3>
+          <p>描述目标、参与者与关键动作，平台自动拆分模块、字段与权限边界，输出可编辑的系统蓝图，减少前期反复沟通。</p>
+          <div class="tags"><span class="tag">需求解析</span><span class="tag">蓝图生成</span></div>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true">🔌</span>
+          <h3>多源数据集成</h3>
+          <p>内置数据库、接口与文件采集器，支持增量同步与字段映射，让历史业务数据直接成为智能系统的输入。</p>
+          <div class="tags"><span class="tag">数据同步</span><span class="tag">字段映射</span></div>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true">🧠</span>
+          <h3>模型路由与编排</h3>
+          <p>在同一流程中调用不同能力等级的模型，按成本与时延策略路由，支持私有化部署与推理结果缓存。</p>
+          <div class="tags"><span class="tag">模型路由</span><span class="tag">私有部署</span></div>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true">🧩</span>
+          <h3>界面自动生成</h3>
+          <p>表单、列表、看板、移动端页面由数据模型联动生成，样式可覆盖，适配多终端屏幕宽度。</p>
+          <div class="tags"><span class="tag">多端适配</span><span class="tag">可视化微调</span></div>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true">⚙️</span>
+          <h3>智能工作流引擎</h3>
+          <p>审批、提醒、条件分支、人工复核节点可拖拽配置，异常自动升级并回退到人工，流程版本可追溯。</p>
+          <div class="tags"><span class="tag">流程编排</span><span class="tag">异常升级</span></div>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true">🛡️</span>
+          <h3>权限与审计</h3>
+          <p>细粒度角色控制、操作留痕与内容脱敏，敏感字段按场景隐藏，满足企业内控与合规审查要求。</p>
+          <div class="tags"><span class="tag">角色控制</span><span class="tag">操作留痕</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="solutions" aria-labelledby="sol-title" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Solutions</span>
+        <h2 id="sol-title">AI应用开发场景筛选：按行业找到可直接落地的系统方案</h2>
+        <p>点击标签或输入关键词，快速过滤你关心的行业方案。以下每一项均可拆解为模块交付，也可与现有系统并行运行。</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-box">
+          <span aria-hidden="true">🔍</span>
+          <input type="search" id="solSearch" placeholder="搜索行业、系统类型或能力关键词" aria-label="搜索系统方案">
+        </div>
+        <button class="filter-btn active" data-filter="all" type="button">全部</button>
+        <button class="filter-btn" data-filter="制造" type="button">制造</button>
+        <button class="filter-btn" data-filter="零售" type="button">零售</button>
+        <button class="filter-btn" data-filter="政务" type="button">政务</button>
+        <button class="filter-btn" data-filter="医疗" type="button">医疗</button>
+        <button class="filter-btn" data-filter="教育" type="button">教育</button>
+      </div>
+
+      <div class="grid grid-3" id="solGrid">
+        <article class="card sol-item" data-tags="制造">
+          <h3>设备运维智能系统</h3>
+          <p>接入传感器与工单历史，自动生成巡检任务与故障处置建议，维修知识按设备型号匹配，减少重复故障排查。</p>
+          <div class="tags"><span class="tag">制造</span><span class="tag">预测维护</span></div>
+        </article>
+        <article class="card sol-item" data-tags="制造">
+          <h3>生产排程助手</h3>
+          <p>融合订单、库存与产线产能约束，生成可执行的排程草案，插单与延期会自动重算影响范围。</p>
+          <div class="tags"><span class="tag">制造</span><span class="tag">排程优化</span></div>
+        </article>
+        <article class="card sol-item" data-tags="零售">
+          <h3>门店选品与补货系统</h3>
+          <p>按区域、季节与动销数据给出补货建议，缺货风险提前预警，店长端用移动页面完成确认。</p>
+          <div class="tags"><span class="tag">零售</span><span class="tag">库存预测</span></div>
+        </article>
+        <article class="card sol-item" data-tags="零售">
+          <h3>会员服务知识助手</h3>
+          <p>把商品档案、退换规则与话术沉淀为可检索的知识库，客服对话时即时给出引用来源。</p>
+          <div class="tags"><span class="tag">零售</span><span class="tag">知识库</span></div>
+        </article>
+        <article class="card sol-item" data-tags="政务">
+          <h3>政务事项预审系统</h3>
+          <p>依据材料清单自动校验缺件项，生成补正提示，办理进度在同一页面对申请人透明展示。</p>
+          <div class="tags"><span class="tag">政务</span><span class="tag">材料校验</span></div>
+        </article>
+        <article class="card sol-item" data-tags="政务">
+          <h3>政策匹配与推送</h3>
+          <p>将企业画像与政策条款做结构化比对，输出符合条件与需补充材料的清单，减少盲目申报。</p>
+          <div class="tags"><span class="tag">政务</span><span class="tag">政策匹配</span></div>
+        </article>
+        <article class="card sol-item" data-tags="医疗">
+          <h3>随访管理平台</h3>
+          <p>按病种与复诊间隔自动生成随访计划，问卷回收后分层提示，异常反馈进入医护待办队列。</p>
+          <div class="tags"><span class="tag">医疗</span><span class="tag">随访管理</span></div>
+        </article>
+        <article class="card sol-item" data-tags="医疗">
+          <h3>病历结构化系统</h3>
+          <p>将非结构化描述抽取为字段，支持科室自定义模板，抽取结果可人工校正并回写。</p>
+          <div class="tags"><span class="tag">医疗</span><span class="tag">信息抽取</span></div>
+        </article>
+        <article class="card sol-item" data-tags="教育">
+          <h3>教务智能协同系统</h3>
+          <p>排课冲突检查、调课审批与家长通知串联，班主任端在一屏内完成确认与批量通知。</p>
+          <div class="tags"><span class="tag">教育</span><span class="tag">教务协同</span></div>
+        </article>
+      </div>
+      <p class="empty-note" id="emptyNote">没有匹配的方案，试试“制造”“零售”“政务”“医疗”等关键词。</p>
+    </div>
+  </section>
+
+  <section id="process" aria-labelledby="proc-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Delivery Process</span>
+        <h2 id="proc-title">企业智能系统定制的四步交付路径</h2>
+        <p>平台把项目管理方法与工具链绑定，每个阶段都有可验收的产出物，避免需求在传递中失真。</p>
+      </div>
+      <div class="process">
+        <article class="step">
+          <h3>业务诊断</h3>
+          <p>梳理角色、流程与数据结构，明确系统边界与优先级，输出一页式方案与风险清单。</p>
+        </article>
+        <article class="step">
+          <h3>蓝图建模</h3>
+          <p>在平台内完成字段、权限、流程与界面结构设计，业务方可直接预览并确认。</p>
+        </article>
+        <article class="step">
+          <h3>迭代开发</h3>
+          <p>按模块节奏交付，模型能力与规则同步联调，每两周提供可试用版本。</p>
+        </article>
+        <article class="step">
+          <h3>上线运维</h3>
+          <p>灰度发布、性能压测与操作培训同步进行，提供运行看板与版本回退能力。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases" aria-labelledby="case-title" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Customer Practice</span>
+        <h2 id="case-title">为什么团队选择可以开发系统的ai平台</h2>
+        <p>三个不同规模的团队，面临的共同问题是“需求清楚但没人手写系统”。平台把建模与生成结合起来，让业务人员也能参与开发过程。</p>
+      </div>
+
+      <div class="split">
+        <div class="picture">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=70" alt="企业团队在会议室讨论AI系统开发方案并查看屏幕上的流程图" loading="lazy">
+        </div>
+        <div>
+          <h3>业务团队直接参与建模，交付周期缩短六成</h3>
+          <p>某装备制造企业的设备科提出运维系统设想时，只有一份手写流程和几张旧表。平台先做语义解析，生成设备台账、巡检计划与工单三类模块，再由数据工程师接入传感器数据。两个月内系统上线，巡检任务从人工派单改为自动推送。</p>
+          <ul class="check-list">
+            <li>模块与字段由业务方确认，减少返工</li>
+            <li>历史工单自动灌入，知识检索即刻可用</li>
+            <li>上线后按反馈新增三个看板，无需重新开发</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid grid-3" style="margin-top:2.2rem">
+        <article class="quote-card">
+          <p>“以前提需求要排期等文档，现在自己在平台里把字段和流程摆出来，技术同事接手时几乎不用再问背景。”</p>
+          <div class="who">
+            <span class="avatar" aria-hidden="true">陈</span>
+            <div><b>陈工</b><small>制造企业 信息化负责人</small></div>
+          </div>
+        </article>
+        <article class="quote-card">
+          <p>“门店补货建议上线第一个季度，缺货率明显下降。更关键的是店长愿意用，因为页面只有三个按钮。”</p>
+          <div class="who">
+            <span class="avatar" aria-hidden="true">李</span>
+            <div><b>李女士</b><small>连锁零售 运营总监</small></div>
+          </div>
+        </article>
+        <article class="quote-card">
+          <p>“材料预审的逻辑很碎，平台把规则做成可配置节点，政策调整时我们自己就能改，不用等供应商。”</p>
+          <div class="who">
+            <span class="avatar" aria-hidden="true">周</span>
+            <div><b>周科长</b><small>政务服务中心 业务主管</small></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="insights" aria-labelledby="insight-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Insights</span>
+        <h2 id="insight-title">行业洞察：企业上马AI系统前需要想清楚的几件事</h2>
+        <p>低代码AI开发平台降低了实现门槛，但真正决定成败的仍是边界定义与数据质量。以下内容持续更新，供选型与立项参考。</p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="article-card">
+          <div class="article-meta"><span>2026-11-18</span><span>选型指南</span></div>
+          <h3>选型时先看这三个问题</h3>
+          <p>平台能否承接现有系统、能否解释模型输出、能否在异常时回退。答案比功能清单的长度更重要，也决定了后续维护成本。</p>
+          <div class="card-actions">
+            <button class="act like-btn" type="button" data-count="18">👍 <span class="num">18</span></button>
+            <button class="act save-btn" type="button">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="article-card">
+          <div class="article-meta"><span>2026-10-29</span><span>实践复盘</span></div>
+          <h3>把审批流程搬进智能系统时容易踩的坑</h3>
+          <p>流程中的人工判断节点不要试图全部自动化，保留复核入口反而能提升信任度。平台支持按条件插入人工节点并记录判断依据。</p>
+          <div class="card-actions">
+            <button class="act like-btn" type="button" data-count="27">👍 <span class="num">27</span></button>
+            <button class="act save-btn" type="button">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="article-card">
+          <div class="article-meta"><span>2026-09-30</span><span>数据治理</span></div>
+          <h3>系统上线前，数据清洗该做到什么程度</h3>
+          <p>不必等数据完美再开工。先统一主数据的编码与状态字段，其余脏数据以规则过滤加人工校正的方式渐进处理，项目节奏更可控。</p>
+          <div class="card-actions">
+            <button class="act like-btn" type="button" data-count="13">👍 <span class="num">13</span></button>
+            <button class="act save-btn" type="button">☆ 收藏</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faq-title">关于AI平台开发的常见问题</h2>
+        <p>以下问题来自实际沟通记录，若未覆盖你的疑问，可通过项目需求入口留言。</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" type="button">可以开发系统的ai平台和传统开发方式有什么区别？<span class="chev" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>传统方式需要业务与技术之间反复传递文档，平台把需求拆解、数据建模、界面生成与流程配置放在同一环境中，业务方可直接参与并验证，减少沟通损耗。对于规则复杂、需要长期演进的系统，平台仍支持代码级扩展。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">平台能接入我们已有的ERP和CRM吗？<span class="chev" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>可以。平台提供数据库连接器、接口编排与定时同步三种接入方式，并支持字段映射和增量更新。已有系统无需替换，智能模块可与之并行运行，成熟后再逐步迁移。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">数据敏感，可以私有化部署吗？<span class="chev" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>支持私有化与混合部署。推理服务可部署在客户自有机房或专有云，平台负责调度与监控；敏感字段可配置脱敏策略，审计日志保留完整操作链路。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">一套系统从立项到上线通常要多久？<span class="chev" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>中等复杂度模块通常在四周左右交付首个可用版本，包含业务诊断、蓝图确认与迭代联调。涉及多部门协同与历史数据迁移的项目，一般按模块分批上线。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">没有专职技术团队，能自己维护系统吗？<span class="chev" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>日常的字段调整、流程节点变更与看板配置都可在平台内完成，不需要写代码。平台会提供操作培训与模板库，复杂逻辑变更可交由支持团队协助。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cta-title">
+    <div class="container">
+      <div class="cta">
+        <div>
+          <h2 id="cta-title">把你的业务目标写下来，我们来拆成可运行的系统</h2>
+          <p>无论是设备运维、门店补货还是政务预审，先从小切口验证价值，再逐步扩展到全流程。提交需求后可在两个工作日内获得模块拆解建议。</p>
+          <button class="btn btn-primary" id="openBrief2" type="button">提交项目需求</button>
+        </div>
+        <div>
+          <p style="margin:0;font-size:.92rem">支持方式：在线协作 / 现场调研 / 私有化部署评估</p>
+          <p style="margin:.5rem 0 0;font-size:.92rem">响应范围：需求评估、原型演示、实施排期</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>可以开发系统的ai平台</h4>
+        <p style="font-size:.9rem;color:#96a5bf">面向企业的AI系统开发与低代码应用搭建平台，覆盖需求解析、数据集成、模型编排与上线运维，帮助团队把业务目标快速变成可运行系统。</p>
+      </div>
+      <div>
+        <h4>平台能力</h4>
+        <ul>
+          <li><a href="#capability">自然语言建系统</a></li>
+          <li><a href="#capability">多源数据集成</a></li>
+          <li><a href="#capability">智能工作流引擎</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>系统方案</h4>
+        <ul>
+          <li><a href="#solutions">制造与运维</a></li>
+          <li><a href="#solutions">零售与会员</a></li>
+          <li><a href="#solutions">政务与医疗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>帮助与支持</h4>
+        <ul>
+          <li><a href="#process">交付流程</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#insights">行业洞察</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 可以开发系统的ai平台 · 企业智能系统定制与低代码AI开发服务</span>
+      <span>关键词：企业智能系统定制 / AI应用开发 / 智能工作流</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="briefModal" role="dialog" aria-modal="true" aria-labelledby="briefTitle">
+  <div class="modal">
+    <button class="modal-close" id="closeBrief" type="button" aria-label="关闭">✕</button>
+    <h3 id="briefTitle">提交项目需求</h3>
+    <p>写下你的业务目标与希望上线的系统类型，我们会给出模块拆解建议。</p>
+    <label for="briefName" style="font-size:.85rem;color:#6b7688">联系人</label>
+    <input id="briefName" type="text" placeholder="姓名或称呼">
+    <label for="briefDesc" style="font-size:.85rem;color:#6b7688">需求描述</label>
+    <textarea id="briefDesc" rows="4" placeholder="例如：车间设备巡检与工单系统，需接入现有台账"></textarea>
+    <button class="btn btn-primary" id="submitBrief" type="button" style="width:100%;justify-content:center">提交需求</button>
+  </div>
+</div>
+
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "可以开发系统的ai平台",
+  "url": "https://www.ai-platform-system.com/",
+  "description": "可以开发系统的ai平台，提供企业级AI系统定制、低代码应用搭建与智能工作流编排服务。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "可以开发系统的ai平台",
+    "description": "企业智能系统定制与低代码AI开发平台"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.ai-platform-system.com/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mainNav.classList.remove('open');
+      navToggle.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 方案筛选 + 搜索 */
+  var solSearch = document.getElementById('solSearch');
+  var filterBtns = document.querySelectorAll('.filter-btn');
+  var solItems = document.querySelectorAll('.sol-item');
+  var emptyNote = document.getElementById('emptyNote');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = solSearch.value.trim().toLowerCase();
+    var visible = 0;
+    solItems.forEach(function(item){
+      var tags = item.getAttribute('data-tags') || '';
+      var text = item.textContent.toLowerCase();
+      var matchFilter = (currentFilter === 'all') || tags.indexOf(currentFilter) !== -1;
+      var matchQuery = q === '' || text.indexOf(q) !== -1 || tags.toLowerCase().indexOf(q) !== -1;
+      var show = matchFilter && matchQuery;
+      item.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyNote.classList.toggle('show', visible === 0);
+  }
+
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filterBtns.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      currentFilter = btn.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  solSearch.addEventListener('input', applyFilter);
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.num');
+      var liked = btn.classList.toggle('liked');
+      var base = parseInt(btn.getAttribute('data-count'), 10);
+      numEl.textContent = liked ? base + 1 : base;
+      showToast(liked ? '已点赞，感谢支持' : '已取消点赞');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏列表' : '已取消收藏');
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(i){ i.classList.remove('open'); });
+      if(!isOpen) item.classList.add('open');
+      q.setAttribute('aria-expanded', !isOpen);
+    });
+  });
+
+  /* 需求弹窗 */
+  var modal = document.getElementById('briefModal');
+  function openModal(){ modal.classList.add('show'); }
+  function closeModal(){ modal.classList.remove('show'); }
+  document.getElementById('openBrief').addEventListener('click', openModal);
+  document.getElementById('openBrief2').addEventListener('click', openModal);
+  document.getElementById('closeBrief').addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+  document.getElementById('submitBrief').addEventListener('click', function(){
+    var name = document.getElementById('briefName').value.trim();
+    var desc = document.getElementById('briefDesc').value.trim();
+    if(!desc){
+      showToast('请先填写需求描述');
+      return;
+    }
+    closeModal();
+    showToast((name ? name + '，' : '') + '需求已提交，我们将在两个工作日内回复');
+    document.getElementById('briefName').value = '';
+    document.getElementById('briefDesc').value = '';
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 500);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 导航高亮 */
+  var sections = document.querySelectorAll('main section[id]');
+  var navLinks = document.querySelectorAll('nav.main-nav a');
+  window.addEventListener('scroll', function(){
+    var pos = window.scrollY + 120;
+    var current = '';
+    sections.forEach(function(s){
+      if(pos >= s.offsetTop) current = s.id;
+    });
+    navLinks.forEach(function(a){
+      var href = a.getAttribute('href').slice(1);
+      a.classList.toggle('active', href === current);
+    });
+  }, {passive:true});
+})();
+</script>
+</body>
+</html>
